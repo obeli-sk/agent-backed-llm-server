@@ -32,7 +32,7 @@ test("recv preserves public commentary across polls without exposing reasoning o
             server.once("error", reject);
             server.listen(socketPath, resolve);
         });
-        const child = spawn(process.execPath, [path.join(__dirname, "../activity/agent-recv.js"), JSON.stringify(socketPath), "1000"]);
+        const child = spawn(process.execPath, [path.join(__dirname, "../src/activity/agent-recv.js"), JSON.stringify(socketPath), "1000"]);
         let stdout = "";
         let stderr = "";
         child.stdout.on("data", (chunk) => { stdout += chunk; });

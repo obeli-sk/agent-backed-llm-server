@@ -125,7 +125,7 @@ export AGENT_MODELS=$(curl -fsS "$INTERNAL_BASE_URL/v1/models" | jq '[.data[] |
 Run the protocol, workflow, and launcher regression tests in the dev shell:
 
 ```sh
-nix develop -c node --experimental-vm-modules --test agent-server/*.test.js workflow/*.test.cjs scripts/*.test.cjs
+nix develop -c node --experimental-vm-modules --test agent-server/*.test.js src/workflow/*.test.cjs scripts/*.test.cjs
 ```
 
 ## Test

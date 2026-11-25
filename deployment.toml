@@ -12,7 +12,7 @@ params = [
   { name = "model",          type = "string" },
 ]
 return_type = "result<record { container: string, image: string, socket: string, id: string }, string>"
-location = "activity/agent-start.js"
+location = "src/activity/agent-start.js"
 exec.lock_expiry.minutes = 2
 max_retries = 1
 env_vars = [
@@ -34,7 +34,7 @@ params = [
   { name = "operator-messages", type = "list<string>" },
 ]
 return_type = "result<_, string>"
-location = "activity/agent-send.js"
+location = "src/activity/agent-send.js"
 params_via_stdin = true
 exec.lock_expiry.seconds = 30
 max_retries = 3
@@ -47,7 +47,7 @@ params = [
   { name = "timeout-ms", type = "u32" },
 ]
 return_type = "result<variant { working, reply(record { reply: variant { final(string), error(string), tool-calls(list<record { name: string, arguments-json: string }>) }, presentation: string, narration: string }) }, variant { permanent-rate-limited(record { retry-after-seconds: u32, message: string }), permanent-malformed-reply(string), permanent-agent-exited(string), permanent-error(string), transient-error(string), execution-failed }>"
-location = "activity/agent-recv.js"
+location = "src/activity/agent-recv.js"
 exec.lock_expiry.minutes = 10
 max_output_size.mib = 1
 max_retries = 3
@@ -60,7 +60,7 @@ params = [
   { name = "socket",         type = "string" },
 ]
 return_type = "result<_, string>"
-location = "activity/agent-cleanup.js"
+location = "src/activity/agent-cleanup.js"
 exec.lock_expiry.seconds = 30
 max_retries = 3
 env_vars = ["PATH"]
@@ -103,7 +103,7 @@ params = [
   { name = "recovery",      type = "option<string>" },
 ]
 return_type = "result<string, variant { permanent-rate-limited(record { retry-after-seconds: u32, message: string }), permanent-malformed-reply(string), permanent-agent-exited(string), permanent-error(string), transient-error(string), permanent-start-failed(string), permanent-cleanup-failed(string), execution-failed }>"
-location = "workflow/session.js"
+location = "src/workflow/session.js"
 
 # The turn loop, split out so the frontend can stop it with the cancel RPC. The
 # `-cancellable` suffix marks the child as externally cancellable (it does not
@@ -118,7 +118,7 @@ params = [
   { name = "recovery",      type = "option<string>" },
 ]
 return_type = "result<string, variant { permanent-rate-limited(record { retry-after-seconds: u32, message: string }), permanent-malformed-reply(string), permanent-agent-exited(string), permanent-error(string), transient-error(string), permanent-start-failed(string), permanent-cleanup-failed(string), execution-failed }>"
-location = "workflow/agent-loop.js"
+location = "src/workflow/agent-loop.js"
 
 # --- Model discovery ---------------------------------------------------------
 
@@ -126,7 +126,7 @@ location = "workflow/agent-loop.js"
 ffqn = "agent-backed-llm:models/codex.discover-models"
 params = []
 return_type = "result<string, string>"
-location = "activity/discover-models.js"
+location = "src/activity/discover-models.js"
 exec.lock_expiry.seconds = 90
 max_retries = 0
 max_output_size.mib = 1
@@ -142,11 +142,11 @@ env_vars = [
 ffqn = "agent-backed-llm:models/workflow.refresh-model-inventory"
 params = []
 return_type = "result<string, string>"
-location = "workflow/refresh-model-inventory.js"
+location = "src/workflow/refresh-model-inventory.js"
 
 [[webhook_endpoint_js]]
 name = "models"
-location = "webhook/models.js"
+location = "src/webhook/models.js"
 http_server = "internal"
 routes = [{ methods = ["GET"], route = "/v1/models" }]
 env_vars = ["OBELISK_API_URL"]
@@ -162,7 +162,7 @@ replace_in = ["headers"]
 
 [[webhook_endpoint_js]]
 name = "chat-completions"
-location = "webhook/chat.js"
+location = "src/webhook/chat.js"
 http_server = "internal"
 routes = [
   { methods = ["POST"], route = "/v1/chat/completions" },

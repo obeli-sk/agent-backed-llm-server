@@ -213,14 +213,15 @@ Completions while the CLI keeps running its own inner FS/shell loop.
 
 ```
 agent-server/        docker image: node + codex + server.js (socket normalizer)
-activity/
-  agent-start.js     spawn the container, wait for the socket   (codex.start)
-  agent-send.js      send one agent-input                        (session.send)
-  agent-recv.js      drain one turn, typed reply                 (session.recv)
-  agent-cleanup.js   shut the server down, docker rm             (session.cleanup)
-workflow/session.js      starts the container, then awaits the cancellable child; owns cleanup
-workflow/agent-loop.js   the per-conversation turn loop (the stub pair, above), loop.agent-loop-cancellable
-webhook/chat.js      POST /v1/chat/completions (pairing + delta + reply)
+src/
+  activity/
+    agent-start.js   spawn the container, wait for the socket   (codex.start)
+    agent-send.js    send one agent-input                        (session.send)
+    agent-recv.js    drain one turn, typed reply                 (session.recv)
+    agent-cleanup.js shut the server down, docker rm             (session.cleanup)
+  workflow/session.js    starts the container, then awaits the cancellable child and owns cleanup
+  workflow/agent-loop.js the per-conversation turn loop (the stub pair, above), loop.agent-loop-cancellable
+  webhook/chat.js   POST /v1/chat/completions (pairing + delta + reply)
 deployment.toml      FFQNs, the stub pair, and the webhook allow-list
 server.toml          platform: ports off the defaults (two instances), webhook timeout, exec gate
 app.toml             app policy: app_name, public env, internal API token secret, outbound HTTP, exec digests
@@ -245,5 +246,5 @@ workflow, instead of a self-contained agent loop) is new.
   identical history hash to the same key; the webhook serves one and a concurrent
   duplicate should be rejected/serialized. Unlikely in practice, noted for rigor.
 - **The pairing hash is a 64-bit non-cryptographic hash** (`hash64`, shared
-  byte-for-byte by `workflow/session.js` and `webhook/chat.js`); keep the two
+  byte-for-byte by `src/workflow/session.js` and `src/webhook/chat.js`); keep the two
   copies in sync.
