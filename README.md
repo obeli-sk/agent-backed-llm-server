@@ -152,7 +152,8 @@ workflow execution id to inspect with `obelisk execution status/events/result`.
 Point the
 [`workflow-agent`](https://github.com/obeli-sk/workflow-agent) frontend (or any
 OpenAI client) at
-`http://127.0.0.1:9190` as its `LLM_BASE_URL`. All requests use Codex.
+`http://127.0.0.1:9190/v1` as its `LLM_BASE_URL` (the base URL includes the
+version path, as OpenAI SDKs expect). All requests use Codex.
 
 ### Selecting the model per request
 
