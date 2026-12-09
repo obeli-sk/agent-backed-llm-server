@@ -23,7 +23,7 @@ BACKEND   agent-backed-llm-server   THE ENDPOINT (this app)
 ```
 
 The frontend reaches it through its LLM integration: `obelisknet-local serve` with
-`OBELISKNET_LLM_BASE_URL` pointing at this app **or** straight at OpenRouter /
+`OBELISKNET_LOCAL_LLM_BASE_URL` pointing at this app **or** straight at OpenRouter /
 OpenAI / vLLM / Ollama. This app only exists so a Codex *subscription* (no
 API key) can be spoken to over the same standard wire.
 
@@ -153,7 +153,7 @@ workflow execution id to inspect with `obelisk execution status/events/result`.
 
 Point the LLM integration of
 [`workflow-agent`](https://github.com/obeli-sk/workflow-agent) (or any other app) at it with
-`OBELISKNET_LLM_BASE_URL=http://127.0.0.1:9290/v1` for `obelisknet-local serve`; any OpenAI client
+`OBELISKNET_LOCAL_LLM_BASE_URL=http://127.0.0.1:9290/v1` for `obelisknet-local serve`; any OpenAI client
 can also use that URL directly (the base URL includes the version path, as OpenAI SDKs expect).
 All requests use Codex.
 
