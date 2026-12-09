@@ -22,7 +22,8 @@ BACKEND   agent-backed-llm-server   THE ENDPOINT (this app)
     owns the docker container + warm Codex CLI and answers the turn
 ```
 
-The frontend can point `LLM_BASE_URL` at this app **or** straight at OpenRouter /
+The frontend reaches it through its LLM integration: `obelisknet-local serve` with
+`OBELISKNET_LLM_BASE_URL` pointing at this app **or** straight at OpenRouter /
 OpenAI / vLLM / Ollama. This app only exists so a Codex *subscription* (no
 API key) can be spoken to over the same standard wire.
 
@@ -43,7 +44,8 @@ durable CLI session (the stub pair, header-less pairing, idle teardown, tool cal
 
 This app runs a **second** Obelisk instance next to [`workflow-agent`](https://github.com/obeli-sk/workflow-agent), so `server.toml`
 shifts every port +100 off the defaults: API `5105`, Web UI `8180`, and the
-internal HTTP server (which serves `/v1/chat/completions`) `9190`.
+internal HTTP server (which serves `/v1/chat/completions`) `9290`, since `9190` is the
+LLM integration of `obelisknet-local` in front of it.
 
 Model discovery and inference use `internal`, since inference spends LLM tokens.
 `just serve` starts it with `--dev` for local access without credentials; keep
@@ -67,7 +69,7 @@ codex login  # authenticate once -> ~/.codex
 # .envrc-example; otherwise export it before `just serve`:
 export OBELISK_API_TOKEN=$(obelisk generate token)
 export OBELISK_API_URL=http://127.0.0.1:5105
-export INTERNAL_BASE_URL=http://127.0.0.1:9190
+export INTERNAL_BASE_URL=http://127.0.0.1:9290
 
 just serve    # start Obelisk, wait for its API, then submit model discovery
 ```
@@ -149,11 +151,11 @@ just chat "Say hi in one word." "codex/<model-from-v1/models>"
 Successful responses include `x-obelisk-execution-id`, the backing session
 workflow execution id to inspect with `obelisk execution status/events/result`.
 
-Point the
-[`workflow-agent`](https://github.com/obeli-sk/workflow-agent) frontend (or any
-OpenAI client) at
-`http://127.0.0.1:9190/v1` as its `LLM_BASE_URL` (the base URL includes the
-version path, as OpenAI SDKs expect). All requests use Codex.
+Point the LLM integration of
+[`workflow-agent`](https://github.com/obeli-sk/workflow-agent) (or any other app) at it with
+`OBELISKNET_LLM_BASE_URL=http://127.0.0.1:9290/v1` for `obelisknet-local serve`; any OpenAI client
+can also use that URL directly (the base URL includes the version path, as OpenAI SDKs expect).
+All requests use Codex.
 
 ### Selecting the model per request
 
