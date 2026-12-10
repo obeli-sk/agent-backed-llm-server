@@ -1,2 +1,2 @@
-obelisk 0.43.0-rc.23 (b3491cb)
+obelisk 0.43.0-rc.24 (7380320)
 node.js v22.23.5
